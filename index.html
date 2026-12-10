@@ -1,0 +1,160 @@
+
+Percakapan dengan Gemini
+bertindak sebagai ahli dalam pembuatan modul.
+
+buatkan saya modul pada game yang saya lampirkan
+
+hasilkan dalam bentuk word
+
+File modul ajar dalam format Microsoft Word (.docx) untuk game Petualangan Onde-Onde Jeneponto sudah siap.
+
+Ikon DOCX
+Modul_Ajar_Petualangan_Onde-Onde_Jeneponto
+Halaman 1 dari 5Halaman 2 dari 5Halaman 3 dari 5Halaman 4 dari 5Halaman 5 dari 5
+Modul ini disusun dengan mengintegrasikan seluruh alur konten dan mekanisme permainan di dalam file HTML yang dilampirkan ke dalam perangkat ajar yang terstruktur:
+
+Identitas & Komponen Inti: Memuat identitas satuan pendidikan, capaian dan tujuan pembelajaran lintas mata pelajaran (Literasi Budaya, Pengenalan Alat & Bahan Tata Boga, Berpikir Prosedural, dan Numerasi Dasar), pemahaman bermakna, pertanyaan pemantik, serta spesifikasi teknis dan aksesibilitas media (dukungan audio Text-to-Speech Bahasa Indonesia, tombol kontras tinggi, dan penggunaan luring di Papan Interaktif Digital).
+
+Tabel Pemetaan Konten & Kunci Jawaban: Memetakan secara rinci seluruh 13 soal dalam 5 level (Cerita, Alat, Bahan, Proses, dan Berhitung), lengkap dengan stimulus visual/audio, kunci jawaban, dan indikator capaian tiap butir soal.
+
+Skenario Langkah Pembelajaran: Rincian kegiatan Pendahuluan, Inti (eksplorasi, praktik terbimbing per level, serta mekanisme umpan balik otomatis saat menjawab benar/salah), dan Penutup.
+
+Asesmen, Rubrik, & Tindak Lanjut: Rubrik penilaian berbasis perolehan skor bintang otomatis (maksimal 13 bintang), kemandirian mengoperasikan media, penguasaan 6 langkah pembuatan onde-onde, serta program pengayaan dan remedial.
+
+
+Petualangan Onde-Onde Jeneponto.html
+buatkan saya kode nya
+
+Berikut adalah kode lengkap dari aplikasi gim edukasi Petualangan Onde-Onde Jeneponto. Karena beberapa bagian gambar di dalam file lampiran sangat panjang untuk ditampilkan langsung dalam satu blok teks tanpa terpotong, silakan gunakan kode di bawah ini atau salin ulang dengan mempertahankan data gambar yang sudah ada.   
+Petualangan Onde-Onde Jeneponto.html
+
+Apakah ada fitur tertentu dari kode tersebut yang ingin Anda ubah atau tambahkan (misalnya menambahkan efek suara Web Audio API, layar penuh/fullscreen, atau mengubah tata letak agar lebih optimal di Papan Interaktif Digital)?
+
+HTML
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Petualangan Onde-Onde Jeneponto</title>
+  <style>
+    :root {
+      --bg: #e9f5d6;
+      --card: #fffdf4;
+      --ink: #2d1c0e;
+      --g: #1f5c2e;
+      --y: #ffd54a;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme=light]) {
+        --bg: #14251a;
+        --card: #22372a;
+        --ink: #fff6dc;
+        --g: #2f7a42;
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme=dark] {
+      --bg: #14251a;
+      --card: #22372a;
+      --ink: #fff6dc;
+      --g: #2f7a42;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 700 20px/1.4 system-ui, sans-serif;
+      text-align: center;
+    }
+    main {
+      max-width: 640px;
+      margin: auto;
+      padding: 16px;
+    }
+    h1 {
+      background: var(--g);
+      color: #ffd54a;
+      border-radius: 20px;
+      padding: 14px;
+      margin: 0 0 14px;
+      font-size: 28px;
+    }
+    .c {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 16px;
+      border: 4px solid #f2b21b;
+    }
+    button {
+      font: inherit;
+      color: var(--ink);
+      background: var(--card);
+      border: 4px solid var(--g);
+      border-radius: 16px;
+      min-height: 64px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    button:focus-visible {
+      outline: 4px solid #e0600a;
+    }
+    button:disabled {
+      opacity: .35;
+    }
+    .o {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .big {
+      background: #ffd54a;
+      color: #2d1c0e;
+      margin: 10px 4px;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 12px;
+    }
+    button img {
+      height: 90px;
+      display: block;
+      margin: auto;
+    }
+    .b {
+      display: inline-block;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #6fae3f;
+      border: 5px dotted #fff;
+      box-sizing: border-box;
+      margin: 3px;
+    }
+    #m {
+      min-height: 30px;
+      margin: 12px;
+      font-size: 22px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Petualangan Onde-Onde</h1>
+    <div id="a" class="c"></div>
+    <div id="m" role="status"></div>
+  </main>
+
+  <script>
+    // Objek P berisi data gambar base64 (baskom, sendok, panci, pengaduk, kompor, piring, kelapa, gula, air, tepung, onde)
+    const P = {
+      "baskom": "data:image/jpeg;base64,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",
+      "sendok": "data:image/jpeg;base64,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治疗
+
+
+
